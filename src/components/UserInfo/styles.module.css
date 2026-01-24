@@ -1,0 +1,9 @@
+.block {
+    background-color: red;
+    padding: 10px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
