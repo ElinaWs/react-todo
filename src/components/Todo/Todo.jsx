@@ -9,15 +9,49 @@ export const Todo = () => {
     const onAddTodo = (newTodoString) => {
        const newTodo = {
         id: todos.length + 1,
-        title: newTodoString
+        title: newTodoString,
+        isCompleted: false  
        } 
        setTodos([...todos, newTodo])
+    }
+
+    const onToggleTodo = (id) => {
+    //     const copyTodos = [...todos];
+    //     for (let i = 0; i < copyTodos?.length; i++) {
+    //         const todoItem = copyTodos[i]
+    //         if (copyTodos[i].id === id) {
+    //             todoItem.isCompleted = !todoItem.isCompleted 
+    //         }
+    //     }
+
+        // const updateTodos = todos.map((todo) => {
+        //     if (todo.id === id) {
+        //         return {
+        //             ...todo,
+        //             isCompleted: !todo.isCompleted
+        //         }
+        //     }
+        //     return todo
+        // })
+
+        setTodos(todos.map((todo) => {
+            if (todo.id === id) {
+                return {
+                    ...todo,
+                    isCompleted: !todo.isCompleted
+                }
+            }
+            return todo
+        }))
     }
 
     return (
         <div>
             <AddTodo onAddTodo={onAddTodo} />
-            <TodoList todos={todos} />
+            <TodoList 
+            todos={todos} 
+            onTodoClick={onToggleTodo}
+            />
         </div>
     )
 }
